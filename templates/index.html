@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>URL Shortener</h1>
+            <p>Shorten your long URLs quickly and easily</p>
+        </header>
+
+        <main>
+            <form id="shorten-form" method="POST" action="/shorten">
+                <div class="input-group">
+                    <input type="url" name="url" placeholder="Enter your long URL here" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" name="custom_code" placeholder="Custom code (optional)">
+                    <span class="help-text">Leave blank for auto-generated code</span>
+                </div>
+                
+                <button type="submit">Shorten URL</button>
+            </form>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message | safe }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <div class="features">
+                <h2>Features</h2>
+                <ul>
+                    <li>Free URL shortening</li>
+                    <li>Custom short codes</li>
+                    <li>API support</li>
+                    <li>Click tracking</li>
+                </ul>
+            </div>
+
+            <div class="api-info">
+                <h2>API Usage</h2>
+                <p>You can also use our API to shorten URLs programmatically:</p>
+                <code>
+                    POST {{ request.host_url }}api/shorten<br>
+                    Content-Type: application/json<br>
+                    {"url": "https://example.com", "custom_code": "optional"}
+                </code>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 URL Shortener. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
